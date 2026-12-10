@@ -1,0 +1,68 @@
+name: Verify Lean 4 Proofs & LaTeX Paper
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lean4-verify:
+    name: Lean 4.36.0 Formal Proofs (24/24 Theorems)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build & Audit Lean 4 Theorems
+        working-directory: lean4
+        run: |
+          lake build 2>&1 | tee build.log
+          ! grep -iE "\bsorry\b|\badmit\b|sorryAx|native_decide" LibsecpVoronoiRecentered.lean AuditAxioms.lean
+          ! grep -i "sorryAx" build.log
+
+  paper-build:
+    name: Build LaTeX Paper (Tectonic)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Tectonic
+        uses: wtfjoke/setup-tectonic@v3
+
+      - name: Compile paper.tex
+        working-directory: paper
+        run: |
+          tectonic paper.tex
+          test -s paper.pdf
+
+  repo-hygiene:
+    name: Repository Hygiene & Metrics Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate metrics.json & zero .sage.py artifacts
+        run: |
+          python3 -c '
+          import json
+          with open("data/metrics.json", encoding="utf-8") as f:
+              d = json.load(f)
+          a = d["part1_libsecp256k1_100k_audit"]["agreements"]
+          assert a["libsecp256k1_vs_exact_babai_full"] == "100000/100000"
+          assert a["libsecp256k1_vs_voronoi_hex_inside_b2_box"] == "24595/24595"
+          assert a["libsecp256k1_vs_voronoi_hex_inside_b2_eisenstein_disk"] == "6069/6069"
+          s = d["part2_recentered_and_robust_10trial_phase_transition"]["scenarios"]
+          assert s["b30_unrec_libsecp__hex"]["wins"] == 7
+          assert s["b30_unrec_libsecp__square"]["wins"] == 1
+          assert s["b25_unrec_libsecp__hex"]["wins"] == 0
+          assert s["b25_recentered_libsecp__adaptive_hex"]["wins"] == 10
+          assert s["b25_recentered_libsecp__square"]["wins"] == 9
+          assert s["b20_recentered_libsecp__adaptive_hex"]["wins"] == 4
+          print("metrics.json integrity OK")
+          '
+          ! find . -name '*.sage.py' | grep -q .

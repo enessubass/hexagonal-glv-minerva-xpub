@@ -1,0 +1,18 @@
+# Lean 4 build cache
+lean4/.lake/
+
+# SageMath temporary transpiled artifacts
+*.sage.py
+__pycache__/
+
+# LaTeX intermediates
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+
+# OS files
+.DS_Store

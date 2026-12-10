@@ -1,0 +1,1874 @@
+{
+  "experiment": "ref5_libsecp256k1_voronoi_and_recentered_5bit",
+  "elapsed_total_s": 276.87,
+  "secp256k1_scalar_impl_certificate": {
+    "p_prime_proven": true,
+    "n_prime_proven": true,
+    "phi_G_eq_lam_G": true,
+    "sign_convention": "r1 + r2 * lambda == k (mod n)",
+    "gram_matrix_for_plus_convention": [
+      [
+        2,
+        -1
+      ],
+      [
+        -1,
+        2
+      ]
+    ],
+    "gram_matrix_for_minus_convention": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "a1_b2_minus_b1_a2_eq_n": true,
+    "libsecp_g1_g2_minus_b1_b2_exact_match": true,
+    "k1_bound_lt_2_128": true,
+    "k2_bound_lt_2_128": true,
+    "theoretical_babai_parallelogram_corr": 0.035909,
+    "theoretical_babai_parallelogram_Rsq_over_Rhex": 0.881584,
+    "theoretical_voronoi_hex_corr": 0.5,
+    "theoretical_voronoi_hex_Rsq_over_Rhex": 1.154701
+  },
+  "part1_libsecp256k1_100k_audit": {
+    "num_samples": 100000,
+    "elapsed_s": 7.59,
+    "sign_convention_verified": "r1 + r2 * lambda == k (mod n) => Voronoi Corr = +0.5, G_- = [[2,-1],[-1,2]]",
+    "splitters": {
+      "libsecp256k1_fixed_point": {
+        "unconditioned_corr_k1_k2": 0.03877,
+        "unconditioned_Rsq_over_Rhex": 0.88285,
+        "E_k1_sq_over_2_256": 0.100628,
+        "E_k2_sq_over_2_256": 0.069365,
+        "max_abs_k1_bitlen": 128,
+        "max_abs_k2_bitlen": 128,
+        "tail_prob_box_max_bitlen_le_128_minus_b": {
+          "b=0": 1,
+          "b=1": 0.90247,
+          "b=2": 0.24595,
+          "b=3": 0.06127,
+          "b=4": 0.0155
+        },
+        "tail_prob_eisenstein_disk_area_2_minus_2b": {
+          "b=1": 0.24623,
+          "b=2": 0.06069,
+          "b=3": 0.01528,
+          "b=4": 0.00371
+        },
+        "conditioned_box_b2_corr": 0.00083,
+        "conditioned_box_b2_Rsq_over_Rhex": 0.86638,
+        "conditioned_eisenstein_b2_corr": 0.4837,
+        "conditioned_eisenstein_b2_Rsq_over_Rhex": 1.14223
+      },
+      "exact_babai_round": {
+        "unconditioned_corr_k1_k2": 0.03877,
+        "unconditioned_Rsq_over_Rhex": 0.88285,
+        "E_k1_sq_over_2_256": 0.100628,
+        "E_k2_sq_over_2_256": 0.069365,
+        "max_abs_k1_bitlen": 128,
+        "max_abs_k2_bitlen": 128,
+        "tail_prob_box_max_bitlen_le_128_minus_b": {
+          "b=0": 1,
+          "b=1": 0.90247,
+          "b=2": 0.24595,
+          "b=3": 0.06127,
+          "b=4": 0.0155
+        },
+        "tail_prob_eisenstein_disk_area_2_minus_2b": {
+          "b=1": 0.24623,
+          "b=2": 0.06069,
+          "b=3": 0.01528,
+          "b=4": 0.00371
+        },
+        "conditioned_box_b2_corr": 0.00083,
+        "conditioned_box_b2_Rsq_over_Rhex": 0.86638,
+        "conditioned_eisenstein_b2_corr": 0.4837,
+        "conditioned_eisenstein_b2_Rsq_over_Rhex": 1.14223
+      },
+      "exact_voronoi_hex": {
+        "unconditioned_corr_k1_k2": 0.49658,
+        "unconditioned_Rsq_over_Rhex": 1.15208,
+        "E_k1_sq_over_2_256": 0.092799,
+        "E_k2_sq_over_2_256": 0.092573,
+        "max_abs_k1_bitlen": 128,
+        "max_abs_k2_bitlen": 128,
+        "tail_prob_box_max_bitlen_le_128_minus_b": {
+          "b=0": 1,
+          "b=1": 0.83419,
+          "b=2": 0.24595,
+          "b=3": 0.06127,
+          "b=4": 0.0155
+        },
+        "tail_prob_eisenstein_disk_area_2_minus_2b": {
+          "b=1": 0.24623,
+          "b=2": 0.06069,
+          "b=3": 0.01528,
+          "b=4": 0.00371
+        },
+        "conditioned_box_b2_corr": 0.00083,
+        "conditioned_box_b2_Rsq_over_Rhex": 0.86638,
+        "conditioned_eisenstein_b2_corr": 0.4837,
+        "conditioned_eisenstein_b2_Rsq_over_Rhex": 1.14223
+      }
+    },
+    "agreements": {
+      "libsecp256k1_vs_exact_babai_full": "100000/100000",
+      "libsecp256k1_vs_exact_babai_pct": 100,
+      "libsecp256k1_vs_voronoi_hex_full": "83470/100000",
+      "libsecp256k1_vs_voronoi_hex_full_pct": 83.47,
+      "libsecp256k1_vs_voronoi_hex_inside_b2_box": "24595/24595",
+      "libsecp256k1_vs_voronoi_hex_inside_b2_box_pct": 100,
+      "libsecp256k1_vs_voronoi_hex_inside_b2_eisenstein_disk": "6069/6069",
+      "libsecp256k1_vs_voronoi_hex_inside_b2_eisenstein_disk_pct": 100
+    }
+  },
+  "part2_recentered_and_robust_10trial_phase_transition": {
+    "sanity_1d_hnp_xpub": "2/2",
+    "part2_wall_s": 266.81,
+    "trials_per_scenario": 10,
+    "recentering_ring_constants": {
+      "E_r_over_R": 0.861929,
+      "quad_same_sign_centroid": 0.712809,
+      "quad_opp_sign_centroid": 0.475206,
+      "quad_same_sign_sig_hex": 0.347781,
+      "quad_opp_sign_sig_hex": 0.190443,
+      "unrecentered_sig_hex": 0.612372,
+      "effective_gain_bits_per_sig_geom_mean": 2.2117
+    },
+    "scenarios": {
+      "b30_unrec_libsecp__hex": {
+        "label": "b=3.0 (6.0 bit, 1/64) Saf Isaretsiz — Altigen-2D (gercek libsecp256k1)",
+        "scenario": "b30_unrec_libsecp",
+        "metric": "hex",
+        "recenter": false,
+        "b_limb": 3,
+        "total_bits_2b": 6,
+        "selection_prob": "1/64",
+        "M": 90,
+        "dim": 182,
+        "N_pool": 5760,
+        "covolume_gain_hex_x": 419028.1,
+        "wins": 7,
+        "trials_total": 10,
+        "win_rate_pct": 70,
+        "avg_time_s": 58.46,
+        "avg_gap_bits": -0.339,
+        "methods": [
+          "BKZ-38",
+          "BKZ-38",
+          "FAIL@38",
+          "BKZ-38",
+          "BKZ-38",
+          "BKZ-30",
+          "FAIL@38",
+          "BKZ-38",
+          "BKZ-38",
+          "FAIL@38"
+        ],
+        "minerva_1d_wins": 0,
+        "trials": [
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 0,
+            "d_master_prefix": "0x643a127c3b62",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.52,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-38",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 58.67,
+              "last_gap_bits": -0.503
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 9.633
+            }
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 1,
+            "d_master_prefix": "0x3e69a47b6537",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.08,
+            "max_norm_bitlen": 248,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-38",
+              "hit_kind": "single",
+              "hit_row": 137,
+              "time_s": 58.14,
+              "last_gap_bits": -0.268
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 9.371
+            }
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 2,
+            "d_master_prefix": "0x304f572e7bc2",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.47,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 68.99,
+              "last_gap_bits": -0.427
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 9.426
+            }
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 3,
+            "d_master_prefix": "0x32fa8f42dea8",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 246.84,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-38",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 65.78,
+              "last_gap_bits": -0.136
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 8.458
+            }
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 4,
+            "d_master_prefix": "0xac769ecaea07",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.2,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-38",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 55.69,
+              "last_gap_bits": -0.251
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 8.699
+            }
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 5,
+            "d_master_prefix": "0xd610c215d2c6",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.13,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-30",
+              "hit_kind": "single",
+              "hit_row": 165,
+              "time_s": 35.47,
+              "last_gap_bits": -0.548
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 9.424
+            }
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 6,
+            "d_master_prefix": "0x33b34fb8a790",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.22,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 61.56,
+              "last_gap_bits": -0.236
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 7.102
+            }
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 7,
+            "d_master_prefix": "0xf6e14953449d",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.33,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-38",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 63.02,
+              "last_gap_bits": -0.411
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 7.751
+            }
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 8,
+            "d_master_prefix": "0xd1126f1bf4e7",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 246.98,
+            "max_norm_bitlen": 248,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-38",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 57.25,
+              "last_gap_bits": -0.187
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 9.753
+            }
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 9,
+            "d_master_prefix": "0x9cae5a6c0454",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.19,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 60.07,
+              "last_gap_bits": -0.42
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 8.82
+            }
+          }
+        ]
+      },
+      "b30_unrec_libsecp__square": {
+        "label": "b=3.0 (6.0 bit, 1/64) Saf Isaretsiz — Kare-2D (ayni imzalar)",
+        "scenario": "b30_unrec_libsecp",
+        "metric": "square",
+        "recenter": false,
+        "b_limb": 3,
+        "total_bits_2b": 6,
+        "selection_prob": "1/64",
+        "M": 90,
+        "dim": 182,
+        "N_pool": 5760,
+        "covolume_gain_hex_x": 419028.1,
+        "wins": 1,
+        "trials_total": 10,
+        "win_rate_pct": 10,
+        "avg_time_s": 65.04,
+        "avg_gap_bits": -0.373,
+        "methods": [
+          "FAIL@38",
+          "FAIL@38",
+          "FAIL@38",
+          "FAIL@38",
+          "BKZ-38",
+          "FAIL@38",
+          "FAIL@38",
+          "FAIL@38",
+          "FAIL@38",
+          "FAIL@38"
+        ],
+        "minerva_1d_wins": null,
+        "trials": [
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "square",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 0,
+            "d_master_prefix": "0x643a127c3b62",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.52,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 64.85,
+              "last_gap_bits": -0.463
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "square",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 1,
+            "d_master_prefix": "0x3e69a47b6537",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.08,
+            "max_norm_bitlen": 248,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 62.13,
+              "last_gap_bits": -0.331
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "square",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 2,
+            "d_master_prefix": "0x304f572e7bc2",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.47,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 71.85,
+              "last_gap_bits": -0.525
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "square",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 3,
+            "d_master_prefix": "0x32fa8f42dea8",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 246.84,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 64.54,
+              "last_gap_bits": -0.189
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "square",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 4,
+            "d_master_prefix": "0xac769ecaea07",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.2,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-38",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 57.02,
+              "last_gap_bits": -0.347
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "square",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 5,
+            "d_master_prefix": "0xd610c215d2c6",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.13,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 67.73,
+              "last_gap_bits": -0.284
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "square",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 6,
+            "d_master_prefix": "0x33b34fb8a790",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.22,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 65.02,
+              "last_gap_bits": -0.403
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "square",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 7,
+            "d_master_prefix": "0xf6e14953449d",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.33,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 70.82,
+              "last_gap_bits": -0.474
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "square",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 8,
+            "d_master_prefix": "0xd1126f1bf4e7",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 246.98,
+            "max_norm_bitlen": 248,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 61.99,
+              "last_gap_bits": -0.366
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b30_unrec_libsecp",
+            "metric": "square",
+            "recenter": false,
+            "b_limb": 3,
+            "M": 90,
+            "N_pool": 5760,
+            "trial": 9,
+            "d_master_prefix": "0x9cae5a6c0454",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.19,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@38",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 64.44,
+              "last_gap_bits": -0.345
+            },
+            "result_1d": null
+          }
+        ]
+      },
+      "b25_unrec_libsecp__hex": {
+        "label": "b=2.5 (5.0 bit, 1/32) Saf Isaretsiz — Altigen-2D (Kill-Switch)",
+        "scenario": "b25_unrec_libsecp",
+        "metric": "hex",
+        "recenter": false,
+        "b_limb": 2.5,
+        "total_bits_2b": 5,
+        "selection_prob": "1/32",
+        "M": 84,
+        "dim": 170,
+        "N_pool": 2688,
+        "covolume_gain_hex_x": 176777.5,
+        "wins": 0,
+        "trials_total": 10,
+        "win_rate_pct": 0,
+        "avg_time_s": 34.38,
+        "avg_gap_bits": -0.963,
+        "methods": [
+          "FAIL@34",
+          "FAIL@34",
+          "FAIL@34",
+          "FAIL@34",
+          "FAIL@34",
+          "FAIL@34",
+          "FAIL@34",
+          "FAIL@34",
+          "FAIL@34",
+          "FAIL@34"
+        ],
+        "minerva_1d_wins": null,
+        "trials": [
+          {
+            "scenario": "b25_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 2.5,
+            "M": 84,
+            "N_pool": 2688,
+            "trial": 0,
+            "d_master_prefix": "0x5b7a0d4a72d1",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.98,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@34",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 35.41,
+              "last_gap_bits": -0.749
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 2.5,
+            "M": 84,
+            "N_pool": 2688,
+            "trial": 1,
+            "d_master_prefix": "0xbccc354f3e1a",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.31,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@34",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 36.4,
+              "last_gap_bits": -0.979
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 2.5,
+            "M": 84,
+            "N_pool": 2688,
+            "trial": 2,
+            "d_master_prefix": "0x96d9cb753433",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.21,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@34",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 31.25,
+              "last_gap_bits": -0.933
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 2.5,
+            "M": 84,
+            "N_pool": 2688,
+            "trial": 3,
+            "d_master_prefix": "0xade1e16138c1",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.9,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@34",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 38.17,
+              "last_gap_bits": -0.812
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 2.5,
+            "M": 84,
+            "N_pool": 2688,
+            "trial": 4,
+            "d_master_prefix": "0x8334a2aa4bd9",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.57,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@34",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 32.33,
+              "last_gap_bits": -1.041
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 2.5,
+            "M": 84,
+            "N_pool": 2688,
+            "trial": 5,
+            "d_master_prefix": "0xeff175783c33",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.76,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@34",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 30.7,
+              "last_gap_bits": -1.299
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 2.5,
+            "M": 84,
+            "N_pool": 2688,
+            "trial": 6,
+            "d_master_prefix": "0xeeefe1466360",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.92,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@34",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 38.67,
+              "last_gap_bits": -0.791
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 2.5,
+            "M": 84,
+            "N_pool": 2688,
+            "trial": 7,
+            "d_master_prefix": "0xaa8d50f9e335",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.4,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@34",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 36.09,
+              "last_gap_bits": -1.031
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 2.5,
+            "M": 84,
+            "N_pool": 2688,
+            "trial": 8,
+            "d_master_prefix": "0xeb043688601c",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.62,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@34",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 31.2,
+              "last_gap_bits": -1.07
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_unrec_libsecp",
+            "metric": "hex",
+            "recenter": false,
+            "b_limb": 2.5,
+            "M": 84,
+            "N_pool": 2688,
+            "trial": 9,
+            "d_master_prefix": "0x78c0e46cd917",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.17,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@34",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 33.54,
+              "last_gap_bits": -0.929
+            },
+            "result_1d": null
+          }
+        ]
+      },
+      "b25_recentered_libsecp__adaptive_hex": {
+        "label": "b=2.5 (5.0 bit, 1/32) Albrecht-Heninger Recentered — Kuadrant-Uyumlu Altigen-2D",
+        "scenario": "b25_recentered_libsecp",
+        "metric": "adaptive_hex",
+        "recenter": true,
+        "b_limb": 2.5,
+        "total_bits_2b": 5,
+        "selection_prob": "1/32",
+        "M": 66,
+        "dim": 134,
+        "N_pool": 2112,
+        "covolume_gain_hex_x": 13273.3,
+        "wins": 10,
+        "trials_total": 10,
+        "win_rate_pct": 100,
+        "avg_time_s": 17.18,
+        "avg_gap_bits": -0.104,
+        "methods": [
+          "BKZ-15",
+          "BKZ-28",
+          "BKZ-28",
+          "BKZ-22",
+          "BKZ-15",
+          "BKZ-15",
+          "BKZ-15",
+          "BKZ-22",
+          "BKZ-28",
+          "BKZ-15"
+        ],
+        "minerva_1d_wins": 0,
+        "trials": [
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 0,
+            "d_master_prefix": "0xa86bef236bcf",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.95,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-15",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 12.16,
+              "last_gap_bits": 0.004
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 6.043
+            }
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 1,
+            "d_master_prefix": "0x42a58834a8d2",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.44,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-28",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 30.24,
+              "last_gap_bits": 0.054
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 5.812
+            }
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 2,
+            "d_master_prefix": "0xcdd5ca110f85",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.26,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-28",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 28.86,
+              "last_gap_bits": 0.023
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 5.008
+            }
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 3,
+            "d_master_prefix": "0xb307c90c34cb",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.06,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-22",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 19.64,
+              "last_gap_bits": -0.035
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 5.729
+            }
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 4,
+            "d_master_prefix": "0x7930a5b32494",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.77,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-15",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 10.97,
+              "last_gap_bits": -0.087
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 5.723
+            }
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 5,
+            "d_master_prefix": "0xc4cf6d35f879",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.29,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-15",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 10.77,
+              "last_gap_bits": -0.251
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 6.079
+            }
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 6,
+            "d_master_prefix": "0xb477dbcc2dfd",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.24,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-15",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 12.03,
+              "last_gap_bits": -0.295
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 5.28
+            }
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 7,
+            "d_master_prefix": "0xce29080aaf3b",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.48,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-22",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 16.84,
+              "last_gap_bits": -0.158
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 3.661
+            }
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 8,
+            "d_master_prefix": "0x4d607b8356ec",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.33,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-28",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 20.69,
+              "last_gap_bits": 0.055
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 2.41
+            }
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 9,
+            "d_master_prefix": "0x25dbd68ab7b8",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.23,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-15",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 9.65,
+              "last_gap_bits": -0.354
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 4.54
+            }
+          }
+        ]
+      },
+      "b25_recentered_libsecp__square": {
+        "label": "b=2.5 (5.0 bit, 1/32) Albrecht-Heninger Recentered — Kare-2D",
+        "scenario": "b25_recentered_libsecp",
+        "metric": "square",
+        "recenter": true,
+        "b_limb": 2.5,
+        "total_bits_2b": 5,
+        "selection_prob": "1/32",
+        "M": 66,
+        "dim": 134,
+        "N_pool": 2112,
+        "covolume_gain_hex_x": 13273.3,
+        "wins": 9,
+        "trials_total": 10,
+        "win_rate_pct": 90,
+        "avg_time_s": 20.69,
+        "avg_gap_bits": -0.08,
+        "methods": [
+          "BKZ-22",
+          "BKZ-22",
+          "BKZ-28",
+          "BKZ-22",
+          "BKZ-22",
+          "BKZ-22",
+          "BKZ-28",
+          "BKZ-28",
+          "FAIL@28",
+          "BKZ-22"
+        ],
+        "minerva_1d_wins": null,
+        "trials": [
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "square",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 0,
+            "d_master_prefix": "0xa86bef236bcf",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.95,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-22",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 20.07,
+              "last_gap_bits": 0.087
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "square",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 1,
+            "d_master_prefix": "0x42a58834a8d2",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.44,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-22",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 21.49,
+              "last_gap_bits": -0.323
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "square",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 2,
+            "d_master_prefix": "0xcdd5ca110f85",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.26,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-28",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 30.51,
+              "last_gap_bits": -0.078
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "square",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 3,
+            "d_master_prefix": "0xb307c90c34cb",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.06,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-22",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 19.2,
+              "last_gap_bits": -0.011
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "square",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 4,
+            "d_master_prefix": "0x7930a5b32494",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 247.77,
+            "max_norm_bitlen": 249,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-22",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 18.1,
+              "last_gap_bits": 0.035
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "square",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 5,
+            "d_master_prefix": "0xc4cf6d35f879",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.29,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-22",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 18.68,
+              "last_gap_bits": -0.168
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "square",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 6,
+            "d_master_prefix": "0xb477dbcc2dfd",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.24,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-28",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 22.83,
+              "last_gap_bits": -0.047
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "square",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 7,
+            "d_master_prefix": "0xce29080aaf3b",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.48,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-28",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 20.37,
+              "last_gap_bits": -0.082
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "square",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 8,
+            "d_master_prefix": "0x4d607b8356ec",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.33,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@28",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 21.83,
+              "last_gap_bits": 0.003
+            },
+            "result_1d": null
+          },
+          {
+            "scenario": "b25_recentered_libsecp",
+            "metric": "square",
+            "recenter": true,
+            "b_limb": 2.5,
+            "M": 66,
+            "N_pool": 2112,
+            "trial": 9,
+            "d_master_prefix": "0x25dbd68ab7b8",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.23,
+            "max_norm_bitlen": 250,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-22",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 13.8,
+              "last_gap_bits": -0.22
+            },
+            "result_1d": null
+          }
+        ]
+      },
+      "b20_recentered_libsecp__adaptive_hex": {
+        "label": "b=2.0 (4.0 bit, 1/16) Albrecht-Heninger Recentered — Kuadrant-Uyumlu Altigen-2D",
+        "scenario": "b20_recentered_libsecp",
+        "metric": "adaptive_hex",
+        "recenter": true,
+        "b_limb": 2,
+        "total_bits_2b": 4,
+        "selection_prob": "1/16",
+        "M": 74,
+        "dim": 150,
+        "N_pool": 1184,
+        "covolume_gain_hex_x": 41950.1,
+        "wins": 4,
+        "trials_total": 10,
+        "win_rate_pct": 40,
+        "avg_time_s": 39.37,
+        "avg_gap_bits": -0.327,
+        "methods": [
+          "BKZ-32",
+          "FAIL@32",
+          "BKZ-24",
+          "BKZ-32",
+          "FAIL@32",
+          "BKZ-32",
+          "FAIL@32",
+          "FAIL@32",
+          "FAIL@32",
+          "FAIL@32"
+        ],
+        "minerva_1d_wins": 0,
+        "trials": [
+          {
+            "scenario": "b20_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2,
+            "M": 74,
+            "N_pool": 1184,
+            "trial": 0,
+            "d_master_prefix": "0x461122357b70",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 248.95,
+            "max_norm_bitlen": 251,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-32",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 30.28,
+              "last_gap_bits": -0.026
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 5.845
+            }
+          },
+          {
+            "scenario": "b20_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2,
+            "M": 74,
+            "N_pool": 1184,
+            "trial": 1,
+            "d_master_prefix": "0x4959c641320e",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 249.68,
+            "max_norm_bitlen": 251,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@32",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 47,
+              "last_gap_bits": -0.348
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 6.468
+            }
+          },
+          {
+            "scenario": "b20_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2,
+            "M": 74,
+            "N_pool": 1184,
+            "trial": 2,
+            "d_master_prefix": "0x217fa0c83981",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 249.27,
+            "max_norm_bitlen": 251,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-24",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 21.22,
+              "last_gap_bits": -0.434
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 5.623
+            }
+          },
+          {
+            "scenario": "b20_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2,
+            "M": 74,
+            "N_pool": 1184,
+            "trial": 3,
+            "d_master_prefix": "0x2e2505ea7461",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 249.27,
+            "max_norm_bitlen": 251,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-32",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 40.07,
+              "last_gap_bits": -0.057
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 7.322
+            }
+          },
+          {
+            "scenario": "b20_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2,
+            "M": 74,
+            "N_pool": 1184,
+            "trial": 4,
+            "d_master_prefix": "0x94754dfa815f",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 249.5,
+            "max_norm_bitlen": 251,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@32",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 44.88,
+              "last_gap_bits": -0.423
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 5.392
+            }
+          },
+          {
+            "scenario": "b20_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2,
+            "M": 74,
+            "N_pool": 1184,
+            "trial": 5,
+            "d_master_prefix": "0x8742128b69d6",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 249.58,
+            "max_norm_bitlen": 251,
+            "result_2d": {
+              "recovered": true,
+              "method": "BKZ-32",
+              "hit_kind": "single",
+              "hit_row": 1,
+              "time_s": 40.66,
+              "last_gap_bits": -0.464
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 6.092
+            }
+          },
+          {
+            "scenario": "b20_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2,
+            "M": 74,
+            "N_pool": 1184,
+            "trial": 6,
+            "d_master_prefix": "0x76d7034a5862",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 249.58,
+            "max_norm_bitlen": 251,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@32",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 43.34,
+              "last_gap_bits": -0.402
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 6.335
+            }
+          },
+          {
+            "scenario": "b20_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2,
+            "M": 74,
+            "N_pool": 1184,
+            "trial": 7,
+            "d_master_prefix": "0xc12b6f2f8693",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 249.78,
+            "max_norm_bitlen": 251,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@32",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 43.69,
+              "last_gap_bits": -0.443
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 5.349
+            }
+          },
+          {
+            "scenario": "b20_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2,
+            "M": 74,
+            "N_pool": 1184,
+            "trial": 8,
+            "d_master_prefix": "0x82e031b87521",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 249.05,
+            "max_norm_bitlen": 251,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@32",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 39.81,
+              "last_gap_bits": -0.168
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 5.615
+            }
+          },
+          {
+            "scenario": "b20_recentered_libsecp",
+            "metric": "adaptive_hex",
+            "recenter": true,
+            "b_limb": 2,
+            "M": 74,
+            "N_pool": 1184,
+            "trial": 9,
+            "d_master_prefix": "0x62749ce02acf",
+            "zero_address_reuse_verified": true,
+            "libsecp256k1_splitter_used": true,
+            "avg_norm_bitlen": 249.69,
+            "max_norm_bitlen": 251,
+            "result_2d": {
+              "recovered": false,
+              "method": "FAIL@32",
+              "hit_kind": "none",
+              "hit_row": -1,
+              "time_s": 42.72,
+              "last_gap_bits": -0.501
+            },
+            "result_1d": {
+              "recovered": false,
+              "method": "FAIL",
+              "hit_kind": "none",
+              "time_s": 4.933
+            }
+          }
+        ]
+      }
+    }
+  }
+}

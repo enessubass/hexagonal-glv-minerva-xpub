@@ -1,0 +1,12 @@
+name = "hexagonal_glv_minerva_xpub"
+version = "1.0.0"
+defaultTargets = ["HexagonalGlvMinerva", "LibsecpVoronoiRecentered", "AuditAxioms"]
+
+[[lean_lib]]
+name = "HexagonalGlvMinerva"
+
+[[lean_lib]]
+name = "LibsecpVoronoiRecentered"
+
+[[lean_lib]]
+name = "AuditAxioms"
