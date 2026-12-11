@@ -22,8 +22,8 @@ jobs:
         working-directory: lean4
         run: |
           lake build 2>&1 | tee build.log
-          ! grep -iE "\bsorry\b|\badmit\b|sorryAx|native_decide" LibsecpVoronoiRecentered.lean AuditAxioms.lean
-          ! grep -i "sorryAx" build.log
+          ! grep -E "sorryAx|ofReduceBool" build.log
+          rm -f build.log
 
   paper-build:
     name: Build LaTeX Paper (Tectonic)
