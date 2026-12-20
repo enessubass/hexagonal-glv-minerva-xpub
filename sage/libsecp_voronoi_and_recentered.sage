@@ -11,7 +11,7 @@ Usage:
   sage libsecp_voronoi_and_recentered.sage
   rm -f libsecp_voronoi_and_recentered.sage.py
 
-Zero-Illusion Discipline:
+Verification Discipline:
   - All GLV constants (`lambda, a1, b1, a2, b2, minus_b1, minus_b2, g1, g2, k1_bound, k2_bound`)
     are transcribed verbatim from upstream `bitcoin/src/secp256k1/src/scalar_impl.h` and
     `scalar_4x64_impl.h` (`secp256k1_scalar_mul_shift_var(..., 384)`).

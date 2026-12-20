@@ -307,7 +307,7 @@ We evaluated the exact \libsecp{} fixed-point routine, exact rational Babai roun
 \end{adjustbox}
 \end{table}
 
-\paragraph{Zero-Illusion Referee Verdict.}
+\paragraph{Verification Summary.}
 \Cref{tab:audit_100k} settles two key subtleties honestly:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
     \item \emph{Box leakage ($\max(\operatorname{bitlen}(\abs{k_1}), \operatorname{bitlen}(\abs{k_2})) \le 128-b$) is uncorrelated:} Inside the $b \ge 2$ box, $\Corr = +0.00083$ and $R_{\text{sq}}/R_{\text{hex}} = 0.86638 < 1$, meaning Euclidean $I_2$ is optimal for pure square-box leakage (confirming the kill-switch inequality proved in our companion Lean 4 suite).
@@ -432,7 +432,7 @@ Shifting $u_i \mapsto u_i' = (u_i - (\mu_{1,i} + \mu_{2,i}\lambda)) \bmod n$ pre
 \label{sec:benchmarks}
 % ==============================================================================
 
-\subsection{Zero-Illusion Experimental Protocol}
+\subsection{Experimental Verification Protocol}
 All 60 full BKZ experiments were executed on an Apple M1 Pro using SageMath and \texttt{fpylll} (\texttt{BKZReduction}, DPE GSO, \texttt{DEFAULT\_\allowbreak STRATEGY}, \texttt{AUTO\_\allowbreak ABORT}; total wall time $276.87\,\text{s}$ across 10 worker cores; script \texttt{sage/\allowbreak libsecp\_\allowbreak voronoi\_\allowbreak and\_\allowbreak recentered.sage}; raw logs in \texttt{data/\allowbreak metrics.json}). To eliminate every form of experimental bias:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
     \item \textbf{Real \libsecp{} Nonce Splitting:} Every candidate pool of size $N_{\text{pool}} = M \cdot 2^{2b}$ is generated from uniformly random 256-bit nonces passed through the exact \libsecp{} 384-bit fixed-point splitter \eqref{eq:libsecp_split}.
