@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, proofs, or paper, please cite it as below."
+title: "libsecp256k1 100k Voronoi Audit and Zero-Reuse xpub Hexagonal 2D GLV-Minerva Side-Channel Analysis with Lean 4 Formal Proofs"
+authors:
+  - family-names: "Subas"
+    given-names: "Enes"
+    orcid: "https://orcid.org/0009-0002-0360-1517"
+date-released: "2026-12-12"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/enessubass/hexagonal-glv-minerva-xpub"
